@@ -1,0 +1,82 @@
+# HackMTY 2025 - Configuration File
+
+# Gemini API Configuration
+gemini:
+  model: "gemini-2.5-flash"
+  temperature: 0.3
+  max_tokens: 2048
+
+# Time Series Models Configuration
+time_series:
+  # ARIMA Configuration
+  arima:
+    seasonal: true
+    m: 7  # weekly seasonality
+    max_p: 5
+    max_d: 2
+    max_q: 5
+
+  # Prophet Configuration
+  prophet:
+    seasonality_mode: 'multiplicative'
+    daily_seasonality: false
+    weekly_seasonality: true
+    yearly_seasonality: true
+    changepoint_prior_scale: 0.05
+
+  # LSTM Configuration
+  lstm:
+    units: [64, 32]
+    dropout: 0.2
+    epochs: 100
+    batch_size: 32
+    lookback: 30  # days
+
+  # Ensemble Configuration
+  ensemble:
+    weights:
+      arima: 0.33
+      prophet: 0.33
+      lstm: 0.34
+    reweight_frequency: 7  # days
+    min_history_for_retrain: 60  # days
+
+# Productivity Estimation
+productivity:
+  model_type: "xgboost"
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+# Expiration Date Management
+expiration:
+  ocr:
+    preprocessing:
+      resize_width: 800
+      gaussian_blur: 5
+      threshold_method: "adaptive"
+    tesseract_config: "--psm 6 --oem 3"
+  alert_days_before_expiry: 7
+
+# Data Paths
+data:
+  main_dataset: "data/Hackatlon Consumption and Estimation - Gategroup Dataset 1 de 2.xlsx"
+  expiration_dataset: "data/01_ExpirationDateManagement/[HackMTY2025]_ExpirationDateManagement_Dataset_v1.xlsx"
+  consumption_dataset: "data/02_ConsumptionPrediction/[HackMTY2025]_ConsumptionPrediction_Dataset_v1.xlsx"
+  productivity_dataset: "data/03_ProductivityEstimation/[HackMTY2025]_ProductivityEstimation_Dataset_v1.xlsx"
+
+# Evaluation Metrics
+evaluation:
+  target_mape: 0.02  # 2% error target
+  test_size: 0.2
+  validation_size: 0.1
+  cross_validation_folds: 5
+
+# LangGraph Configuration
+langgraph:
+  max_iterations: 10
+  timeout: 300  # seconds
+  checkpointing: true

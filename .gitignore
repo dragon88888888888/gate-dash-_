@@ -1,0 +1,8 @@
+.claude
+.env
+nul
+Gate_group/
+__pycache__/
+.langgraph_api/
+result_hack 3.2 REDUCED A.csv
+result_hack 3.2 REDUCED b.csv

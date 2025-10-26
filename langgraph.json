@@ -1,0 +1,11 @@
+{
+    "dependencies": [
+        "."
+    ],
+    "graphs": {
+        "agente-predicciones": {
+            "path": "./src/agents/productivity_agent.py:graph",
+            "description": "Agente para generar predicciones de vuelos y consumo energético"
+        }
+    }
+}

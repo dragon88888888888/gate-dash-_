@@ -1,0 +1,56 @@
+# Core Data Science
+polars>=0.20.0  # Fast dataframe library (Rust-based)
+pandas>=2.0.0  # For ML library compatibility
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# Time Series Forecasting
+prophet>=1.1.5
+statsmodels>=0.14.0
+pmdarima>=2.0.0  # Auto-ARIMA
+tensorflow>=2.15.0  # For LSTM
+keras>=3.0.0
+
+# LLM & Agents
+langchain>=0.1.0
+langgraph>=0.0.1
+langchain-google-genai>=1.0.0
+google-generativeai>=0.3.0
+google-genai>=0.2.0  # Live API with native audio support
+
+# Audio Processing (for Gemini Live API)
+librosa>=0.10.0
+soundfile>=0.12.0
+
+# Machine Learning
+xgboost>=2.0.0
+lightgbm>=4.0.0
+
+# Computer Vision (for Expiration Date)
+opencv-python>=4.8.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.17.0
+
+# Backend API
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+reportlab>=4.0.0  # PDF generation
+python-multipart>=0.0.6  # File uploads
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+openpyxl>=3.1.0  # For Excel files
+joblib>=1.3.0  # Model serialization
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.25.0
